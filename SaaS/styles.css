@@ -773,27 +773,51 @@ section {
 #testimonials {
     background: var(--surface-color);
     max-width: 100%;
-    padding: 6rem 2rem;
+    padding: 6rem 0;
+    overflow: hidden;
 }
 
-#testimonials .section-header,
-#testimonials .testimonial-grid {
+#testimonials .section-header {
     max-width: 1200px;
     margin: 0 auto;
+    padding: 0 2rem;
 }
 
-.testimonial-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+.carousel-container {
+    width: 100%;
+    overflow: hidden;
+    padding: 2rem 0;
+}
+
+.testimonial-track {
+    display: flex;
     gap: 2rem;
+    animation: scrollCarousel 40s linear infinite;
+    width: max-content;
+}
+
+.testimonial-track:hover {
+    animation-play-state: paused;
+}
+
+@keyframes scrollCarousel {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
 }
 
 .testimonial-card {
     background: var(--bg-color);
     border: 1px solid var(--border-color);
-    border-radius: 20px;
-    padding: 2rem;
+    border-radius: 24px;
+    padding: 2.5rem;
     transition: all 0.3s;
+    min-width: 400px;
+    max-width: 400px;
+    flex-shrink: 0;
 }
 
 .testimonial-card:hover {
@@ -802,33 +826,33 @@ section {
 }
 
 .testimonial-stars {
-    font-size: 1.2rem;
-    margin-bottom: 1rem;
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
 }
 
 .testimonial-text {
     color: var(--text-primary);
-    font-size: 1.05rem;
-    line-height: 1.7;
-    margin-bottom: 1.5rem;
+    font-size: 1.15rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
     font-style: italic;
 }
 
 .testimonial-author {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 15px;
 }
 
 .author-avatar {
-    width: 45px;
-    height: 45px;
+    width: 55px;
+    height: 55px;
     background: var(--surface-color);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.5rem;
+    font-size: 1.8rem;
 }
 
 .author-info {
@@ -839,10 +863,11 @@ section {
 .author-name {
     font-weight: 600;
     color: var(--text-primary);
+    font-size: 1.1rem;
 }
 
 .author-handle {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     color: var(--text-secondary);
 }
 
