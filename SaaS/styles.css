@@ -671,13 +671,13 @@ section {
 /* ========== FEATURE CARDS ========== */
 .feature-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 1.75rem;
 }
 
 .feature-card {
     background: var(--surface-color);
-    padding: 2rem;
+    padding: 2.4rem;
     border-radius: 20px;
     border: 1px solid var(--border-color);
     transition: all 0.3s ease;
@@ -736,14 +736,14 @@ section {
 .feature-card h3 {
     color: var(--text-primary);
     margin-bottom: 0.75rem;
-    font-size: 1.3rem;
+    font-size: 1.45rem;
 }
 
 .feature-card p {
     color: var(--text-secondary);
-    font-size: 0.95rem;
-    line-height: 1.7;
-    margin-bottom: 1rem;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    margin-bottom: 1.1rem;
 }
 
 .feature-details {
@@ -754,8 +754,8 @@ section {
 
 .feature-details li {
     color: var(--text-secondary);
-    font-size: 0.85rem;
-    padding: 6px 0;
+    font-size: 0.95rem;
+    padding: 8px 0;
     border-top: 1px solid var(--border-color);
     display: flex;
     align-items: center;
