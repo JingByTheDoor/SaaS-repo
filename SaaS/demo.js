@@ -64,6 +64,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const controlPosts = document.getElementById('control-posts');
     const controlAnalytics = document.getElementById('control-analytics');
     const controlManager = document.getElementById('control-manager');
+    const sidebarPlanLabel = document.getElementById('sidebar-plan-label');
+    const sidebarPlanBilling = document.getElementById('sidebar-plan-billing');
+    const sidebarVideos = document.getElementById('sidebar-videos');
+    const sidebarPosts = document.getElementById('sidebar-posts');
+    const sidebarAnalytics = document.getElementById('sidebar-analytics');
+    const sidebarManager = document.getElementById('sidebar-manager');
 
     const resolvedPrice = priceParam || pricingData[planKey]?.[duration];
     const billingText = resolvedPrice ? `${durationLabel} • $${resolvedPrice}/mo` : `${durationLabel}`;
@@ -71,6 +77,14 @@ document.addEventListener('DOMContentLoaded', () => {
     planNameEl.textContent = `${planNames[planKey]} Plan`;
     planBillingEl.textContent = billingText;
     planDescriptionEl.textContent = planDescriptions[planKey];
+
+    if (sidebarPlanLabel) {
+        sidebarPlanLabel.textContent = `${planNames[planKey]} Plan`;
+    }
+
+    if (sidebarPlanBilling) {
+        sidebarPlanBilling.textContent = billingText;
+    }
 
     const metaPills = [];
     if (planKey === 'custom') {
@@ -104,18 +118,24 @@ document.addEventListener('DOMContentLoaded', () => {
     controlAnalytics.textContent = planKey === 'custom' ? (analytics ? 'Advanced' : 'Standard') : (planKey === 'pro' ? 'Priority' : 'Standard');
     controlManager.textContent = planKey === 'custom' ? (manager ? 'Included' : 'On request') : 'Included';
 
+    if (sidebarVideos) sidebarVideos.textContent = videos;
+    if (sidebarPosts) sidebarPosts.textContent = posts;
+    if (sidebarAnalytics) sidebarAnalytics.textContent = controlAnalytics.textContent;
+    if (sidebarManager) sidebarManager.textContent = controlManager.textContent;
+
     const demoStartBtn = document.getElementById('demo-start-btn');
     const demoPrimaryCta = document.getElementById('demo-primary-cta');
     const jumpToTrial = document.getElementById('jump-to-trial');
     const calibrateBtn = document.getElementById('cta-calibrate');
     const switchPlanLink = document.getElementById('switch-plan-link');
     const resetDemo = document.getElementById('reset-demo');
+    const topTrialBtn = document.getElementById('top-trial-btn');
 
     const goToPricing = () => {
         window.location.href = 'index.html#pricing';
     };
 
-    [demoStartBtn, demoPrimaryCta, jumpToTrial, calibrateBtn, switchPlanLink].forEach(btn => {
+    [demoStartBtn, demoPrimaryCta, jumpToTrial, calibrateBtn, switchPlanLink, topTrialBtn].forEach(btn => {
         if (btn) {
             btn.addEventListener('click', goToPricing);
         }

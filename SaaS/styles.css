@@ -1396,6 +1396,191 @@ footer {
     z-index: 1;
 }
 
+.dashboard-shell {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 1.5rem;
+    min-height: 100vh;
+    padding: 1.5rem 1.5rem 2rem 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.demo-sidebar {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 1.25rem;
+    position: sticky;
+    top: 1.5rem;
+    height: calc(100vh - 3rem);
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 1.25rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.sidebar-title {
+    font-weight: 800;
+}
+
+.sidebar-sub {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.sidebar-plan {
+    background: rgba(0, 255, 157, 0.05);
+    border: 1px solid rgba(0, 255, 157, 0.25);
+    border-radius: 14px;
+    padding: 1rem;
+}
+
+.sidebar-plan-header {
+    display: grid;
+    gap: 0.35rem;
+    margin-bottom: 0.75rem;
+}
+
+.sidebar-billing {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.sidebar-perks {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.sidebar-perk {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 8px 10px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.sidebar-perk strong {
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.sidebar-nav {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: var(--text-secondary);
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.sidebar-link:hover,
+.sidebar-link:focus-visible {
+    color: var(--text-primary);
+    border-color: var(--border-color);
+    background: rgba(255, 255, 255, 0.03);
+    text-decoration: none;
+}
+
+.sidebar-foot {
+    border-top: 1px solid var(--border-color);
+    padding-top: 1rem;
+    display: grid;
+    gap: 0.5rem;
+}
+
+.sidebar-status {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.status-label {
+    font-weight: 700;
+}
+
+.status-sub {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.dashboard-main {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.demo-topbar {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.crumb {
+    display: inline-block;
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.dashboard-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.85rem;
+}
+
+.overview-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 1rem 1.1rem;
+    display: grid;
+    gap: 0.25rem;
+}
+
+.overview-label {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.overview-value {
+    font-weight: 800;
+    font-size: 1.5rem;
+}
+
+.overview-sub {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
 .demo-header nav {
     max-width: 1200px;
 }
@@ -1848,6 +2033,20 @@ footer {
 }
 
 @media (max-width: 1024px) {
+    .dashboard-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .demo-sidebar {
+        position: relative;
+        height: auto;
+    }
+
+    .demo-topbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
     .demo-hero,
     .demo-playground {
         grid-template-columns: 1fr;
@@ -1868,6 +2067,14 @@ footer {
 }
 
 @media (max-width: 720px) {
+    .dashboard-shell {
+        padding: 1rem;
+    }
+
+    .top-actions {
+        width: 100%;
+    }
+
     .demo-hero,
     .demo-showcase,
     .demo-flow,
