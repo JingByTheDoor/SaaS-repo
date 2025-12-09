@@ -130,6 +130,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const switchPlanLink = document.getElementById('switch-plan-link');
     const resetDemo = document.getElementById('reset-demo');
     const topTrialBtn = document.getElementById('top-trial-btn');
+    const tabButtons = document.querySelectorAll('.tab, .sidebar-link[data-tab]');
+    const tabPanels = document.querySelectorAll('.tab-panel');
 
     const goToPricing = () => {
         window.location.href = 'index.html#pricing';
@@ -140,6 +142,29 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.addEventListener('click', goToPricing);
         }
     });
+
+    const setActiveTab = (tabName) => {
+        tabButtons.forEach(btn => {
+            const isActive = btn.getAttribute('data-tab') === tabName;
+            btn.classList.toggle('active', isActive);
+            if (btn.hasAttribute('aria-selected')) {
+                btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            }
+        });
+
+        tabPanels.forEach(panel => {
+            panel.classList.toggle('active', panel.getAttribute('data-tab-panel') === tabName);
+        });
+    };
+
+    tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabName = btn.getAttribute('data-tab');
+            setActiveTab(tabName);
+        });
+    });
+
+    setActiveTab('overview');
 
     if (resetDemo) {
         resetDemo.addEventListener('click', () => {

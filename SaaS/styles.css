@@ -1489,6 +1489,10 @@ footer {
     color: var(--text-secondary);
     border: 1px solid transparent;
     transition: all 0.2s ease;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
 }
 
 .sidebar-link:hover,
@@ -1524,6 +1528,45 @@ footer {
 .dashboard-main {
     display: grid;
     gap: 1.5rem;
+}
+
+.tab-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    padding: 0.35rem;
+    border-radius: 12px;
+    width: fit-content;
+    position: sticky;
+    top: 0.75rem;
+    z-index: 5;
+}
+
+.tab {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid transparent;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tab.active {
+    color: var(--text-primary);
+    border-color: var(--border-color);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.active {
+    display: block;
 }
 
 .demo-topbar {

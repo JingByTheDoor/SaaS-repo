@@ -53,9 +53,10 @@
             </div>
 
             <nav class="sidebar-nav">
-                <a href="#tour" class="sidebar-link">Overview</a>
-                <a href="#playground" class="sidebar-link">Playground</a>
-                <a href="#support" class="sidebar-link">Support</a>
+                <button class="sidebar-link" data-tab="overview">Overview</button>
+                <button class="sidebar-link" data-tab="workflow">Workflow</button>
+                <button class="sidebar-link" data-tab="playground">Playground</button>
+                <button class="sidebar-link" data-tab="support">Support</button>
             </nav>
 
             <div class="sidebar-foot">
@@ -84,7 +85,14 @@
                 </div>
             </div>
 
-            <section class="dashboard-overview" aria-label="Overview stats">
+            <div class="tab-bar" role="tablist" aria-label="Demo tabs">
+                <button class="tab active" role="tab" aria-selected="true" data-tab="overview">Overview</button>
+                <button class="tab" role="tab" aria-selected="false" data-tab="workflow">Workflow</button>
+                <button class="tab" role="tab" aria-selected="false" data-tab="playground">Playground</button>
+                <button class="tab" role="tab" aria-selected="false" data-tab="support">Support</button>
+            </div>
+
+            <section class="dashboard-overview tab-panel active" aria-label="Overview stats" data-tab-panel="overview">
                 <div class="overview-card">
                     <div class="overview-label">Queue health</div>
                     <div class="overview-value">99.9%</div>
@@ -108,7 +116,7 @@
             </section>
 
             <main>
-                <section class="demo-hero" id="tour">
+                <section class="tab-panel active" data-tab-panel="overview" id="tour">
                     <div class="hero-copy">
                         <div class="badge">Live Sandbox</div>
                         <h1>See ViralFlow in action</h1>
@@ -187,7 +195,7 @@
                     </div>
                 </section>
 
-                <section class="demo-flow" id="playground">
+                <section class="demo-flow tab-panel" data-tab-panel="workflow" id="playground">
                     <div class="flow-head">
                         <div>
                             <span class="section-tag">Workflow</span>
@@ -231,7 +239,7 @@
                     </div>
                 </section>
 
-                <section class="demo-playground">
+                <section class="demo-playground tab-panel" data-tab-panel="playground">
                     <div class="playground-panel">
                         <div class="panel-head">
                             <div>
@@ -319,7 +327,7 @@
                     </div>
                 </section>
 
-                <section class="demo-support" id="support">
+                <section class="demo-support tab-panel" data-tab-panel="support" id="support">
                     <div class="support-card">
                         <div>
                             <span class="section-tag">Get Help</span>
