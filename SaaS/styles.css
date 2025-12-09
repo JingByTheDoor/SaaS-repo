@@ -1103,10 +1103,11 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 .comparison-table th {
-    background: rgba(255, 255, 255, 0.06);
+    background: linear-gradient(90deg, rgba(0, 255, 157, 0.12) 0%, rgba(0, 184, 255, 0.12) 100%);
     font-weight: 800;
     font-size: 1.1rem;
     letter-spacing: 0.4px;
+    text-transform: uppercase;
 }
 
 .comparison-table tbody tr:nth-child(odd) {
