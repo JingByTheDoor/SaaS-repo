@@ -153,30 +153,37 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ========== SUBSCRIBE BUTTONS ==========
+    const buildDemoUrl = (plan, data) => {
+        const url = new URL('demo.html', window.location.href);
+        url.searchParams.set('plan', plan);
+        Object.entries(data).forEach(([key, value]) => {
+            if (value !== undefined && value !== null) {
+                url.searchParams.set(key, value);
+            }
+        });
+        return url.toString();
+    };
+
     const subscribeBtns = document.querySelectorAll('.subscribe-btn');
     subscribeBtns.forEach(btn => {
         btn.addEventListener('click', (e) => {
             const plan = e.target.getAttribute('data-plan');
-            let message = `You selected the ${plan.toUpperCase()} plan.`;
-            
+
             if (plan === 'basic' || plan === 'pro') {
                 const selector = document.querySelector(`.duration-selector[data-plan="${plan}"]`);
                 const duration = selector.value;
                 const price = pricingData[plan][duration];
                 const durationText = selector.options[selector.selectedIndex].text;
-                message += `\nBilling: ${durationText}\nPrice: $${price}/mo`;
+                const demoUrl = buildDemoUrl(plan, { duration, price, durationLabel: durationText });
+                window.location.href = demoUrl;
             } else if (plan === 'custom') {
                 const videos = document.getElementById('custom-videos').value;
                 const posts = document.getElementById('custom-posts').value;
                 const analytics = document.getElementById('custom-analytics').checked;
                 const manager = document.getElementById('custom-manager').checked;
-                message += `\nVideos/day: ${videos}`;
-                message += `\nPosts/day: ${posts}`;
-                message += `\nAdvanced Analytics: ${analytics ? 'Yes' : 'No'}`;
-                message += `\nDedicated Manager: ${manager ? 'Yes' : 'No'}`;
+                const demoUrl = buildDemoUrl('custom', { videos, posts, analytics, manager, durationLabel: 'Custom' });
+                window.location.href = demoUrl;
             }
-            
-            alert(message + "\n\n(This is a demo)");
         });
     });
 });
