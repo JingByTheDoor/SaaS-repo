@@ -1602,6 +1602,40 @@ footer {
     gap: 0.5rem;
 }
 
+.sandbox-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(0, 255, 157, 0.08);
+    border: 1px solid rgba(0, 255, 157, 0.35);
+    border-radius: 14px;
+    padding: 0.85rem 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.banner-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.banner-title {
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.banner-sub {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.banner-right {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
 .crumb {
     display: inline-block;
     color: var(--text-secondary);
@@ -1645,6 +1679,84 @@ footer {
     color: var(--text-secondary);
     font-size: 0.9rem;
 }
+
+.insights-grid {
+    max-width: 1200px;
+    margin: 0 auto 2rem;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+}
+
+.insight-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 1rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    display: grid;
+    gap: 0.6rem;
+}
+
+.insight-card.wide {
+    grid-column: span 2;
+}
+
+.insight-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.insight-value {
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.insight-value.success {
+    color: var(--accent-green);
+}
+
+.insight-value.subtle {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.insight-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.35rem;
+    color: var(--text-secondary);
+}
+
+.insight-list strong {
+    color: var(--text-primary);
+}
+
+.activity-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.35rem;
+    color: var(--text-secondary);
+}
+
+.activity-list .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+.activity-list .dot.success { background: var(--accent-green); box-shadow: 0 0 8px rgba(0, 255, 157, 0.6); }
+.activity-list .dot.info { background: #00b8ff; box-shadow: 0 0 8px rgba(0, 184, 255, 0.6); }
+.activity-list .dot.warning { background: #f5a524; box-shadow: 0 0 8px rgba(245, 165, 36, 0.6); }
 
 .demo-header nav {
     max-width: 1200px;
