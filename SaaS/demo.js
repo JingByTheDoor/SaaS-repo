@@ -15,35 +15,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const planDescriptions = {
         basic: 'Start posting shorts everywhere without manual editing.',
-        pro: 'Your growth stack for daily short-form dominance.',
+        pro: 'Growth stack for daily short-form content.',
         custom: 'Tailored automations tuned to your throughput and team.',
         demo: 'Walk through ViralFlow with preset automation steps.'
     };
 
     const planPerks = {
         basic: [
-            '1 video/day with auto captions and safe areas',
-            'Cross-posting to Shorts, Reels, and TikTok',
-            'Engagement snapshots and simple next steps'
+            'Auto captions and safe areas',
+            'Cross-posting to all platforms',
+            'Standard insights'
         ],
         pro: [
-            '3 videos/day plus 3 social posts/day',
-            'Priority support and platform-specific hashtags',
-            'Hook-level analytics with AI recommendations'
+            'Auto-cut, caption, schedule, and post',
+            'Hook-level analytics',
+            'Shared calendar with failsafes'
         ],
         custom: [
-            'Tune daily volume for videos and posts',
-            'Add advanced analytics and success manager',
-            'Configure channel mix and approval flows'
+            'Custom daily volume for videos and posts',
+            'Advanced analytics and success manager',
+            'Custom channel mix and approval flows'
         ],
         demo: [
             'Auto-cut, caption, schedule, and publish',
-            'Safe zones, B-roll, and branded captions',
-            'Performance insights with next-batch generation'
+            'Safe zones and branded captions',
+            'Performance insights'
         ]
     };
 
-    const selectedPlan = params.get('plan') || 'demo';
+    const selectedPlan = params.get('plan') || 'pro';
     const duration = params.get('duration') || '1';
     const priceParam = params.get('price');
     const durationLabel = params.get('durationLabel') || 'Monthly';
@@ -52,7 +52,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const analytics = params.get('analytics') === 'true';
     const manager = params.get('manager') === 'true';
 
-    const planKey = planNames[selectedPlan] ? selectedPlan : 'demo';
+    const planKey = planNames[selectedPlan] ? selectedPlan : 'pro';
+    
+    // Get DOM elements with null checks
     const planNameEl = document.getElementById('plan-name');
     const planBillingEl = document.getElementById('plan-billing');
     const planDescriptionEl = document.getElementById('plan-description');
@@ -72,57 +74,69 @@ document.addEventListener('DOMContentLoaded', () => {
     const sidebarManager = document.getElementById('sidebar-manager');
 
     const resolvedPrice = priceParam || pricingData[planKey]?.[duration];
-    const billingText = resolvedPrice ? `${durationLabel} • $${resolvedPrice}/mo` : `${durationLabel}`;
+    const billingText = resolvedPrice ? `$${resolvedPrice}/mo` : durationLabel;
 
-    planNameEl.textContent = `${planNames[planKey]} Plan`;
-    planBillingEl.textContent = billingText;
-    planDescriptionEl.textContent = planDescriptions[planKey];
+    // Update plan display elements
+    if (planNameEl) planNameEl.textContent = `${planNames[planKey]} Plan`;
+    if (planBillingEl) planBillingEl.textContent = billingText;
+    if (planDescriptionEl) planDescriptionEl.textContent = planDescriptions[planKey];
 
-    if (sidebarPlanLabel) {
-        sidebarPlanLabel.textContent = `${planNames[planKey]} Plan`;
-    }
+    if (sidebarPlanLabel) sidebarPlanLabel.textContent = `${planNames[planKey]} Plan`;
+    if (sidebarPlanBilling) sidebarPlanBilling.textContent = billingText;
 
-    if (sidebarPlanBilling) {
-        sidebarPlanBilling.textContent = billingText;
-    }
-
+    // Build meta pills
     const metaPills = [];
     if (planKey === 'custom') {
         metaPills.push(`${videos} videos/day`);
         metaPills.push(`${posts} posts/day`);
         metaPills.push(analytics ? 'Advanced analytics' : 'Standard analytics');
-        metaPills.push(manager ? 'Dedicated manager' : 'Guided onboarding');
     } else if (planKey === 'pro') {
         metaPills.push('3 videos/day');
-        metaPills.push('3 social posts/day');
+        metaPills.push('3 posts/day');
         metaPills.push('Priority support');
     } else if (planKey === 'basic') {
         metaPills.push('1 video/day');
-        metaPills.push('Cross-posting included');
+        metaPills.push('Cross-posting');
         metaPills.push('Core analytics');
     } else {
         metaPills.push('Automation preview');
-        metaPills.push('Cross-platform scheduling');
-        metaPills.push('Performance insights');
+        metaPills.push('Cross-platform');
+        metaPills.push('Insights');
     }
 
-    planMetaEl.innerHTML = metaPills.map(text => `<span class="pill">${text}</span>`).join('');
-    planPerksEl.innerHTML = (planPerks[planKey] || planPerks.demo)
-        .map(item => `<li>${item}</li>`)
-        .join('');
+    if (planMetaEl) {
+        planMetaEl.innerHTML = metaPills.map(text => `<span class="feature-tag">${text}</span>`).join('');
+    }
+    
+    if (planPerksEl) {
+        planPerksEl.innerHTML = (planPerks[planKey] || planPerks.pro)
+            .map(item => `<li>${item}</li>`)
+            .join('');
+    }
 
-    playgroundPlanLabel.textContent = planNames[planKey];
-    visualPlanPill.textContent = `${planNames[planKey]} Plan`;
-    controlVideos.textContent = `${videos}/day`;
-    controlPosts.textContent = `${posts}/day`;
-    controlAnalytics.textContent = planKey === 'custom' ? (analytics ? 'Advanced' : 'Standard') : (planKey === 'pro' ? 'Priority' : 'Standard');
-    controlManager.textContent = planKey === 'custom' ? (manager ? 'Included' : 'On request') : 'Included';
+    // Update playground elements
+    if (playgroundPlanLabel) playgroundPlanLabel.textContent = planNames[planKey];
+    if (visualPlanPill) visualPlanPill.textContent = `${planNames[planKey]} Plan`;
+    if (controlVideos) controlVideos.textContent = `${videos}/day`;
+    if (controlPosts) controlPosts.textContent = `${posts}/day`;
+    if (controlAnalytics) {
+        controlAnalytics.textContent = planKey === 'custom' 
+            ? (analytics ? 'Advanced' : 'Standard') 
+            : (planKey === 'pro' ? 'Priority' : 'Standard');
+    }
+    if (controlManager) {
+        controlManager.textContent = planKey === 'custom' 
+            ? (manager ? 'Included' : 'On request') 
+            : 'Included';
+    }
 
-    if (sidebarVideos) sidebarVideos.textContent = videos;
-    if (sidebarPosts) sidebarPosts.textContent = posts;
-    if (sidebarAnalytics) sidebarAnalytics.textContent = controlAnalytics.textContent;
-    if (sidebarManager) sidebarManager.textContent = controlManager.textContent;
+    // Update sidebar values
+    if (sidebarVideos) sidebarVideos.textContent = `${videos}/day`;
+    if (sidebarPosts) sidebarPosts.textContent = `${posts}/day`;
+    if (sidebarAnalytics) sidebarAnalytics.textContent = controlAnalytics?.textContent || 'Priority';
+    if (sidebarManager) sidebarManager.textContent = controlManager?.textContent || 'Included';
 
+    // Button handlers
     const demoStartBtn = document.getElementById('demo-start-btn');
     const demoPrimaryCta = document.getElementById('demo-primary-cta');
     const jumpToTrial = document.getElementById('jump-to-trial');
@@ -130,53 +144,75 @@ document.addEventListener('DOMContentLoaded', () => {
     const switchPlanLink = document.getElementById('switch-plan-link');
     const resetDemo = document.getElementById('reset-demo');
     const topTrialBtn = document.getElementById('top-trial-btn');
+    
+    // Tab elements
     const tabButtons = document.querySelectorAll('.tab, .sidebar-link[data-tab]');
     const tabPanels = document.querySelectorAll('.tab-panel');
+    
+    // Guidance elements
     const guidanceComplete = document.getElementById('guidance-complete');
     const guidanceHint = document.getElementById('guidance-hint');
-    const guidanceSteps = document.querySelectorAll('.step-check input');
+    const guidanceSteps = document.querySelectorAll('.step-card input[type="checkbox"]');
+    
+    // Plan cards
     const planCards = document.querySelectorAll('[data-plan-card]');
     const compareCtas = document.querySelectorAll('.compare-cta');
 
-    const goToPricing = () => {
+    const goToPricing = (e) => {
+        e?.preventDefault();
         window.location.href = 'index.html#pricing';
     };
 
-    [demoStartBtn, demoPrimaryCta, jumpToTrial, calibrateBtn, switchPlanLink, topTrialBtn].forEach(btn => {
-        if (btn) {
-            btn.addEventListener('click', goToPricing);
-        }
+    // Attach click handlers for CTA buttons
+    [demoStartBtn, demoPrimaryCta, jumpToTrial, calibrateBtn].forEach(btn => {
+        if (btn) btn.addEventListener('click', goToPricing);
     });
 
+    // Mark active plan card
     if (planCards.length) {
         planCards.forEach(card => {
-            const isActive = card.getAttribute('data-plan-card') === planKey;
-            card.setAttribute('data-active', isActive ? 'true' : 'false');
+            const cardPlan = card.getAttribute('data-plan-card');
+            card.classList.toggle('featured', cardPlan === planKey);
         });
     }
 
+    // Plan comparison CTAs
     if (compareCtas.length) {
         compareCtas.forEach(btn => {
             btn.addEventListener('click', (e) => {
                 const newPlan = e.currentTarget.getAttribute('data-plan');
-                window.location.href = `demo.html?plan=${newPlan}`;
+                if (newPlan !== planKey) {
+                    window.location.href = `demo.html?plan=${newPlan}`;
+                }
             });
         });
     }
 
-    if (guidanceComplete && guidanceSteps.length) {
+    // Update progress indicator when steps change
+    const updateProgress = () => {
+        const total = guidanceSteps.length;
+        const done = Array.from(guidanceSteps).filter(step => step.checked).length;
+        if (guidanceHint) {
+            guidanceHint.textContent = `${done} of ${total} complete`;
+        }
+    };
+
+    // Listen to step changes
+    guidanceSteps.forEach(step => {
+        step.addEventListener('change', updateProgress);
+    });
+
+    // Mark all done button
+    if (guidanceComplete) {
         guidanceComplete.addEventListener('click', () => {
-            const total = guidanceSteps.length;
-            const done = Array.from(guidanceSteps).filter(step => step.checked).length;
-            const remaining = total - done;
-            if (guidanceHint) {
-                guidanceHint.textContent = remaining === 0
-                    ? 'Nice - walkthrough done. Jump into the playground to tweak limits.'
-                    : `You have ${remaining} step${remaining === 1 ? '' : 's'} left. We will flag caps if you hit them.`;
-            }
+            guidanceSteps.forEach(step => {
+                step.checked = true;
+            });
+            updateProgress();
         });
     }
 
+    // Tab switching logic
     const setActiveTab = (tabName) => {
         tabButtons.forEach(btn => {
             const isActive = btn.getAttribute('data-tab') === tabName;
@@ -194,15 +230,20 @@ document.addEventListener('DOMContentLoaded', () => {
     tabButtons.forEach(btn => {
         btn.addEventListener('click', () => {
             const tabName = btn.getAttribute('data-tab');
-            setActiveTab(tabName);
+            if (tabName) setActiveTab(tabName);
         });
     });
 
+    // Initialize with overview tab
     setActiveTab('overview');
 
+    // Reset demo button
     if (resetDemo) {
         resetDemo.addEventListener('click', () => {
             window.location.href = 'demo.html';
         });
     }
+
+    // Initialize progress indicator
+    updateProgress();
 });

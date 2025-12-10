@@ -3,418 +3,450 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ViralFlow Demo</title>
+    <title>ViralFlow Dashboard</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body class="demo-page">
+    <!-- Simplified background -->
     <div class="bg-effects">
-        <div class="floating-shape shape-1"></div>
-        <div class="floating-shape shape-2"></div>
-        <div class="floating-shape shape-3"></div>
-        <div class="grid-overlay"></div>
+        <div class="gradient-bg"></div>
     </div>
 
     <div class="dashboard-shell">
+        <!-- Streamlined Sidebar -->
         <aside class="demo-sidebar">
-            <div class="sidebar-brand">
-                <span class="logo-icon">▶</span>
-                <div>
-                    <div class="sidebar-title">ViralFlow</div>
-                    <div class="sidebar-sub">Demo dashboard</div>
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <svg class="logo-icon" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <rect width="32" height="32" rx="8" fill="url(#logo-grad)"/>
+                        <path d="M12 9L22 16L12 23V9Z" fill="#000"/>
+                        <defs><linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#00ff9d"/><stop offset="1" stop-color="#00b8ff"/></linearGradient></defs>
+                    </svg>
+                    <span class="brand-text">ViralFlow</span>
                 </div>
+                <span class="env-badge">Sandbox</span>
             </div>
+
+            <nav class="sidebar-nav" role="navigation" aria-label="Main navigation">
+                <button class="sidebar-link active" data-tab="overview">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                    Overview
+                </button>
+                <button class="sidebar-link" data-tab="workflow">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+                    Workflow
+                </button>
+                <button class="sidebar-link" data-tab="playground">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    Playground
+                </button>
+                <button class="sidebar-link" data-tab="support">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><circle cx="12" cy="17" r="0.5"/></svg>
+                    Support
+                </button>
+            </nav>
 
             <div class="sidebar-plan">
-                <div class="sidebar-plan-header">
-                    <span class="pill pill-ghost" id="sidebar-plan-label">Pro Plan</span>
-                    <span class="sidebar-billing" id="sidebar-plan-billing">Monthly • $499</span>
+                <div class="plan-header">
+                    <span class="plan-badge" id="sidebar-plan-label">Pro Plan</span>
+                    <span class="plan-price" id="sidebar-plan-billing">$499/mo</span>
                 </div>
-                <div class="sidebar-perks">
-                    <div class="sidebar-perk">
-                        <span>Videos/day</span>
-                        <strong id="sidebar-videos">3</strong>
+                <div class="plan-limits">
+                    <div class="limit-item">
+                        <span class="limit-label">Videos</span>
+                        <span class="limit-value" id="sidebar-videos">3/day</span>
                     </div>
-                    <div class="sidebar-perk">
-                        <span>Posts/day</span>
-                        <strong id="sidebar-posts">3</strong>
+                    <div class="limit-item">
+                        <span class="limit-label">Posts</span>
+                        <span class="limit-value" id="sidebar-posts">3/day</span>
                     </div>
-                    <div class="sidebar-perk">
-                        <span>Analytics</span>
-                        <strong id="sidebar-analytics">Priority</strong>
+                    <div class="limit-item">
+                        <span class="limit-label">Analytics</span>
+                        <span class="limit-value" id="sidebar-analytics">Priority</span>
                     </div>
-                    <div class="sidebar-perk">
-                        <span>Manager</span>
-                        <strong id="sidebar-manager">Included</strong>
+                    <div class="limit-item">
+                        <span class="limit-label">Manager</span>
+                        <span class="limit-value" id="sidebar-manager">Included</span>
                     </div>
                 </div>
+                <a class="plan-change-link" href="index.html#pricing">Change plan →</a>
             </div>
 
-            <nav class="sidebar-nav">
-                <button class="sidebar-link" data-tab="overview">Overview</button>
-                <button class="sidebar-link" data-tab="workflow">Workflow</button>
-                <button class="sidebar-link" data-tab="playground">Playground</button>
-                <button class="sidebar-link" data-tab="support">Support</button>
-            </nav>
-
-            <div class="sidebar-foot">
-                <div class="sidebar-status">
+            <div class="sidebar-footer">
+                <div class="status-indicator">
                     <span class="status-dot"></span>
-                    <div>
-                        <div class="status-label">Sandbox mode</div>
-                        <div class="status-sub">No card required</div>
-                    </div>
+                    <span>All systems operational</span>
                 </div>
-                <a class="ghost-link" href="index.html#pricing">Change plan</a>
             </div>
         </aside>
 
+        <!-- Main Content Area -->
         <div class="dashboard-main">
-            <div class="demo-topbar">
-                <div>
-                    <span class="crumb">Demo Dashboard</span>
-                    <h2>Automation control center</h2>
-                    <p class="section-subtitle">Track queue health, tweak throughput, and preview posts</p>
+            <!-- Clean Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <h1>Dashboard</h1>
+                    <p class="header-subtitle">Monitor your automation performance</p>
                 </div>
-            </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="top-trial-btn">View Docs</button>
+                    <button class="btn btn-primary" id="demo-start-btn">Start Trial</button>
+                </div>
+            </header>
 
-            <div class="sandbox-banner">
-                <div class="banner-left">
-                    <span class="status-dot"></span>
-                    <div>
-                        <div class="banner-title">Sandbox mode</div>
-                        <div class="banner-sub">Demo data, safe to explore. Publishing disabled.</div>
+            <!-- KPI Cards - Prominent at top -->
+            <section class="kpi-section" aria-label="Key metrics">
+                <div class="kpi-card kpi-success">
+                    <div class="kpi-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
                     </div>
+                    <div class="kpi-content">
+                        <span class="kpi-value">99.9%</span>
+                        <span class="kpi-label">Queue Health</span>
+                    </div>
+                    <span class="kpi-trend positive">↑ Stable</span>
                 </div>
-                <div class="banner-right">
-                    <span class="pill pill-ghost">Region: US-WEST</span>
-                    <span class="pill">Version 3.8.1</span>
+                <div class="kpi-card">
+                    <div class="kpi-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </div>
+                    <div class="kpi-content">
+                        <span class="kpi-value">42</span>
+                        <span class="kpi-label">Scheduled (7d)</span>
+                    </div>
+                    <span class="kpi-trend neutral">3 platforms</span>
                 </div>
-            </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+                    </div>
+                    <div class="kpi-content">
+                        <span class="kpi-value">18</span>
+                        <span class="kpi-label">AI Assists</span>
+                    </div>
+                    <span class="kpi-trend neutral">This week</span>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+                    </div>
+                    <div class="kpi-content">
+                        <span class="kpi-value">99%</span>
+                        <span class="kpi-label">Uptime</span>
+                    </div>
+                    <span class="kpi-trend positive">↑ 2%</span>
+                </div>
+            </section>
 
-            <div class="tab-bar" role="tablist" aria-label="Demo tabs">
+            <!-- Tab Navigation -->
+            <div class="tab-bar" role="tablist" aria-label="Dashboard sections">
                 <button class="tab active" role="tab" aria-selected="true" data-tab="overview">Overview</button>
                 <button class="tab" role="tab" aria-selected="false" data-tab="workflow">Workflow</button>
                 <button class="tab" role="tab" aria-selected="false" data-tab="playground">Playground</button>
                 <button class="tab" role="tab" aria-selected="false" data-tab="support">Support</button>
             </div>
 
-            <section class="dashboard-overview tab-panel active" aria-label="Overview stats" data-tab-panel="overview">
-                <div class="overview-card">
-                    <div class="overview-label">Queue health</div>
-                    <div class="overview-value">99.9%</div>
-                    <div class="overview-sub">No failed posts</div>
-                </div>
-                <div class="overview-card">
-                    <div class="overview-label">Scheduled next 7d</div>
-                    <div class="overview-value">42</div>
-                    <div class="overview-sub">Across Shorts, Reels, TikTok</div>
-                </div>
-                <div class="overview-card">
-                    <div class="overview-label">AI assists</div>
-                    <div class="overview-value">18</div>
-                    <div class="overview-sub">Hooks and captions this week</div>
-                </div>
-                <div class="overview-card">
-                    <div class="overview-label">Automation uptime</div>
-                    <div class="overview-value">99%</div>
-                    <div class="overview-sub">Monitored with retries</div>
-                </div>
-            </section>
-
-            <main>
-                <section class="tab-panel active" data-tab-panel="overview" id="tour">
-                    <div class="hero-copy">
-                        <div class="badge">Live Sandbox</div>
-                        <h1>See ViralFlow in action</h1>
-                        <p>We preloaded your plan so you can walk through the exact automations your team would use day one.</p>
-                        <div class="context-row">
-                            <span class="pill pill-ghost">Guided • 6 steps</span>
-                            <span class="pill">No publishing risk</span>
-                            <span class="pill pill-ghost">Tweak limits live</span>
+            <!-- Main Content -->
+            <main class="dashboard-content">
+                <!-- Overview Tab -->
+                <section class="tab-panel active" data-tab-panel="overview">
+                    <!-- Welcome Card -->
+                    <div class="welcome-card">
+                        <div class="welcome-content">
+                            <span class="welcome-badge">Getting Started</span>
+                            <h2>Welcome to your automation hub</h2>
+                            <p>Complete these steps to unlock the full potential of your Pro plan.</p>
+                            <div class="welcome-actions">
+                                <button class="btn btn-primary" id="demo-primary-cta">Launch Demo</button>
+                                <a class="btn btn-ghost" id="switch-plan-link" href="index.html#pricing">Compare Plans</a>
+                            </div>
                         </div>
-                        <div class="hero-cta-group">
-                            <button id="demo-start-btn">Start with this plan</button>
-                            <a class="secondary-btn" id="switch-plan-link" href="index.html#pricing">Pick a different plan</a>
-                        </div>
-                        <div class="meta-row">
-                            <div class="meta-pill">Clip-to-post automation</div>
-                            <div class="meta-pill">AI hooks + captions</div>
-                            <div class="meta-pill">Cross-channel scheduling</div>
+                        <div class="welcome-visual">
+                            <div class="plan-summary-card">
+                                <div class="plan-summary-header">
+                                    <span class="plan-chip" id="plan-name">Pro Plan</span>
+                                    <span class="plan-tag" id="plan-billing">$499/mo</span>
+                                </div>
+                                <p class="plan-desc" id="plan-description">Growth stack for daily short-form content.</p>
+                                <div class="plan-features" id="plan-meta">
+                                    <span class="feature-tag">3 videos/day</span>
+                                    <span class="feature-tag">3 posts/day</span>
+                                    <span class="feature-tag">Priority support</span>
+                                </div>
+                                <ul class="plan-perks" id="plan-perks">
+                                    <li>Auto-cut, caption, schedule, and post</li>
+                                    <li>Hook-level analytics</li>
+                                    <li>Shared calendar with failsafes</li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="demo-summary-card">
-                        <div class="summary-header">
-                            <div class="plan-chip" id="plan-name">Pro Plan</div>
-                            <span class="plan-tag" id="plan-billing">Monthly • $499/mo</span>
+                    <!-- Quick Actions / Guided Steps -->
+                    <div class="section-block">
+                        <div class="section-header-inline">
+                            <h3>Quick Start Guide</h3>
+                            <span class="progress-indicator" id="guidance-hint">0 of 4 complete</span>
                         </div>
-                        <p class="summary-description" id="plan-description">Your growth stack for daily short-form dominance.</p>
-                        <div class="pill-row" id="plan-meta">
-                            <span class="pill">3 videos/day</span>
-                            <span class="pill">3 social posts/day</span>
-                            <span class="pill">Priority support</span>
-                        </div>
-                        <ul class="plan-perks" id="plan-perks">
-                            <li>Auto-cut, caption, schedule, and post everywhere</li>
-                            <li>Hook-level analytics and actionable next steps</li>
-                            <li>Shared calendar with failsafes and retries</li>
-                        </ul>
-                        <div class="summary-footer">
-                            <button class="nav-cta" id="demo-primary-cta">Launch interactive demo</button>
-                            <span class="demo-hint">No card needed - this is a live walkthrough.</span>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="demo-guidance tab-panel active" data-tab-panel="overview">
-                    <div class="guidance-card">
-                        <div>
-                            <span class="section-tag">Guided path</span>
-                            <h3>What to try in this sandbox</h3>
-                            <p class="section-subtitle">Follow the steps to see where your plan caps and what upgrading unlocks.</p>
-                        </div>
-                        <div class="guidance-steps" id="guidance-steps">
-                            <label class="step-check">
+                        <div class="steps-grid" id="guidance-steps">
+                            <label class="step-card">
                                 <input type="checkbox" data-step="intent">
-                                <span>Set an intent & channels</span>
-                                <small>We show the posting windows we picked for you.</small>
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <span class="step-title">Set intent & channels</span>
+                                    <span class="step-desc">Configure your posting windows</span>
+                                </div>
+                                <svg class="step-check-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20,6 9,17 4,12"/></svg>
                             </label>
-                            <label class="step-check">
+                            <label class="step-card">
                                 <input type="checkbox" data-step="clips">
-                                <span>Generate clips</span>
-                                <small>Watch hooks, captions, and safe zones appear.</small>
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <span class="step-title">Generate clips</span>
+                                    <span class="step-desc">AI creates hooks and captions</span>
+                                </div>
+                                <svg class="step-check-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20,6 9,17 4,12"/></svg>
                             </label>
-                            <label class="step-check">
+                            <label class="step-card">
                                 <input type="checkbox" data-step="schedule">
-                                <span>Schedule everywhere</span>
-                                <small>See retries, drafts, and channel caps.</small>
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <span class="step-title">Schedule posts</span>
+                                    <span class="step-desc">Queue across all platforms</span>
+                                </div>
+                                <svg class="step-check-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20,6 9,17 4,12"/></svg>
                             </label>
-                            <label class="step-check">
+                            <label class="step-card">
                                 <input type="checkbox" data-step="insights">
-                                <span>Review insights</span>
-                                <small>Compare hooks and auto-generate the next batch.</small>
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <span class="step-title">Review insights</span>
+                                    <span class="step-desc">Analyze and optimize</span>
+                                </div>
+                                <svg class="step-check-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20,6 9,17 4,12"/></svg>
                             </label>
                         </div>
-                        <div class="guidance-actions">
-                            <button class="nav-cta" id="guidance-complete">Mark steps done</button>
-                            <p class="demo-hint" id="guidance-hint">We'll highlight limits if you exceed your plan.</p>
+                        <div class="steps-actions">
+                            <button class="btn btn-secondary btn-sm" id="guidance-complete">Mark All Done</button>
+                        </div>
+                    </div>
+
+                    <!-- Insights Grid -->
+                    <div class="section-block">
+                        <div class="section-header-inline">
+                            <h3>System Status</h3>
+                            <span class="time-indicator">Last 24 hours</span>
+                        </div>
+                        <div class="insights-grid">
+                            <div class="insight-card">
+                                <div class="insight-header">
+                                    <span class="insight-title">Workflow Health</span>
+                                    <span class="status-badge success">Stable</span>
+                                </div>
+                                <ul class="insight-list">
+                                    <li><strong>0</strong> failed publishes</li>
+                                    <li><strong>12</strong> auto-retries succeeded</li>
+                                    <li><strong>4</strong> clips awaiting approval</li>
+                                </ul>
+                            </div>
+                            <div class="insight-card">
+                                <div class="insight-header">
+                                    <span class="insight-title">AI Coverage</span>
+                                    <span class="status-badge">90%</span>
+                                </div>
+                                <ul class="insight-list">
+                                    <li><strong>Hooks:</strong> 3/3 variants</li>
+                                    <li><strong>Captions:</strong> Brand kit applied</li>
+                                    <li><strong>Safety:</strong> All cleared</li>
+                                </ul>
+                            </div>
+                            <div class="insight-card wide">
+                                <div class="insight-header">
+                                    <span class="insight-title">Recent Activity</span>
+                                </div>
+                                <ul class="activity-list">
+                                    <li><span class="activity-dot success"></span> Posted to Shorts • Queue #142</li>
+                                    <li><span class="activity-dot info"></span> IG Reels scheduled for 4pm</li>
+                                    <li><span class="activity-dot warning"></span> TikTok draft pending approval</li>
+                                    <li><span class="activity-dot success"></span> Hooks regenerated for "Holiday Launch"</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Plan Comparison -->
+                    <div class="section-block">
+                        <div class="section-header-inline">
+                            <h3>Compare Plans</h3>
+                            <span class="time-indicator">See what's available</span>
+                        </div>
+                        <div class="plan-grid">
+                            <article class="plan-card" data-plan-card="basic">
+                                <div class="plan-card-header">
+                                    <span class="plan-name">Basic</span>
+                                    <span class="plan-tier">Starter</span>
+                                </div>
+                                <p class="plan-card-desc">1 video/day, core analytics</p>
+                                <ul class="plan-card-features">
+                                    <li>Cross-posting to all platforms</li>
+                                    <li>Auto captions + safe areas</li>
+                                    <li>Standard insights</li>
+                                </ul>
+                                <button class="btn btn-ghost btn-sm compare-cta" data-plan="basic">Preview Basic</button>
+                            </article>
+                            <article class="plan-card featured" data-plan-card="pro">
+                                <div class="plan-card-header">
+                                    <span class="plan-name">Pro</span>
+                                    <span class="plan-tier popular">Current Plan</span>
+                                </div>
+                                <p class="plan-card-desc">3 videos/day, priority analytics</p>
+                                <ul class="plan-card-features">
+                                    <li>Platform-specific hashtags</li>
+                                    <li>Hook-level scoring</li>
+                                    <li>Success manager included</li>
+                                </ul>
+                                <button class="btn btn-primary btn-sm compare-cta" data-plan="pro">Active</button>
+                            </article>
+                            <article class="plan-card" data-plan-card="custom">
+                                <div class="plan-card-header">
+                                    <span class="plan-name">Custom</span>
+                                    <span class="plan-tier">Enterprise</span>
+                                </div>
+                                <p class="plan-card-desc">5+ videos/day, advanced analytics</p>
+                                <ul class="plan-card-features">
+                                    <li>Custom approval flows</li>
+                                    <li>Advanced experiments</li>
+                                    <li>Dedicated launch pod</li>
+                                </ul>
+                                <button class="btn btn-secondary btn-sm compare-cta" data-plan="custom">Preview Custom</button>
+                            </article>
                         </div>
                     </div>
                 </section>
 
-                <section class="insights-grid tab-panel active" data-tab-panel="overview">
-                    <div class="insight-card">
-                        <div class="insight-head">
-                            <span class="pill">Workflow health</span>
-                            <span class="insight-value success">Stable</span>
-                        </div>
-                        <ul class="insight-list">
-                            <li><strong>0</strong> failed publishes this week</li>
-                            <li><strong>12</strong> auto-retries succeeded</li>
-                            <li><strong>4</strong> clips awaiting approval</li>
-                        </ul>
-                    </div>
-                    <div class="insight-card">
-                        <div class="insight-head">
-                            <span class="pill pill-ghost">AI coverage</span>
-                            <span class="insight-value">90%</span>
-                        </div>
-                        <ul class="insight-list">
-                            <li><strong>Hooks:</strong> 3/3 variants generated</li>
-                            <li><strong>Captions:</strong> Brand kit applied</li>
-                            <li><strong>Safety:</strong> All platforms cleared</li>
-                        </ul>
-                    </div>
-                    <div class="insight-card wide">
-                        <div class="insight-head">
-                            <span class="pill">Recent activity</span>
-                            <span class="insight-value subtle">Last 24h</span>
-                        </div>
-                        <ul class="activity-list">
-                            <li><span class="dot success"></span> Posted to Shorts • Queue #142</li>
-                            <li><span class="dot info"></span> IG Reels scheduled for 4pm</li>
-                            <li><span class="dot warning"></span> TikTok draft pending approval</li>
-                            <li><span class="dot success"></span> Hooks regenerated for "Holiday Launch"</li>
-                        </ul>
-                    </div>
-                </section>
-
-                <section class="demo-plans tab-panel active" data-tab-panel="overview">
-                    <div class="section-header">
-                        <span class="section-tag">Compare</span>
-                        <h2>See how plans change the sandbox</h2>
-                        <p class="section-subtitle">Toggle the cards to understand limits before switching.</p>
-                    </div>
-                    <div class="plan-compare-grid">
-                        <article class="plan-compare-card" data-plan-card="basic">
-                            <header>
-                                <div class="plan-chip">Basic</div>
-                                <span class="pill pill-ghost">Starter</span>
-                            </header>
-                            <p>1 video/day, core analytics, manual retries.</p>
-                            <ul>
-                                <li>Cross-posting to Shorts, Reels, TikTok</li>
-                                <li>Captions + safe areas included</li>
-                                <li>Standard insights and prompts</li>
-                            </ul>
-                            <button class="ghost-link compare-cta" data-plan="basic">Preview Basic in sandbox</button>
-                        </article>
-                        <article class="plan-compare-card" data-plan-card="pro">
-                            <header>
-                                <div class="plan-chip">Pro</div>
-                                <span class="pill">Most popular</span>
-                            </header>
-                            <p>3 videos/day, 3 posts/day, priority analytics.</p>
-                            <ul>
-                                <li>Platform-specific hashtags & retries</li>
-                                <li>Hook-level scoring and recommendations</li>
-                                <li>Success manager included</li>
-                            </ul>
-                            <button class="nav-cta compare-cta" data-plan="pro">Keep Pro walkthrough</button>
-                        </article>
-                        <article class="plan-compare-card" data-plan-card="custom">
-                            <header>
-                                <div class="plan-chip">Custom</div>
-                                <span class="pill pill-ghost">Adaptive</span>
-                            </header>
-                            <p>Up to 5 videos/day, 10 posts/day, advanced analytics.</p>
-                            <ul>
-                                <li>Choose channel mix and approval flows</li>
-                                <li>Advanced breakdowns and experiments</li>
-                                <li>Dedicated launch pod</li>
-                            </ul>
-                            <button class="secondary-btn compare-cta" data-plan="custom">Preview Custom in sandbox</button>
-                        </article>
-                    </div>
-                </section>
-
-                <section class="demo-flow tab-panel" data-tab-panel="workflow" id="playground">
-                    <div class="flow-head">
-                        <div>
-                            <span class="section-tag">Workflow</span>
-                            <h2>Try the automation path</h2>
-                            <p class="section-subtitle">From input to live posts with one click</p>
-                        </div>
-                        <div class="flow-actions">
-                            <button class="secondary-btn" id="reset-demo">Reset walkthrough</button>
-                            <button class="nav-cta" id="jump-to-trial">Start free trial</button>
-                        </div>
-                    </div>
-                    <div class="flow-timeline">
-                        <div class="flow-step">
-                            <div class="step-index">1</div>
+                <!-- Workflow Tab -->
+                <section class="tab-panel" data-tab-panel="workflow" id="playground">
+                    <div class="section-block">
+                        <div class="section-header-inline">
                             <div>
-                                <h4>Set intent</h4>
-                                <p>Pick goal, tone, and channels. We set up the safe zones and target runtimes automatically.</p>
+                                <h3>Automation Workflow</h3>
+                                <p class="section-desc">From input to live posts in 4 steps</p>
+                            </div>
+                            <div class="section-actions">
+                                <button class="btn btn-secondary btn-sm" id="reset-demo">Reset</button>
+                                <button class="btn btn-primary btn-sm" id="jump-to-trial">Start Trial</button>
                             </div>
                         </div>
-                        <div class="flow-step">
-                            <div class="step-index">2</div>
-                            <div>
-                                <h4>Generate clips</h4>
-                                <p>AI slices the source, writes captions, and styles them with your brand kit.</p>
+                        <div class="workflow-timeline">
+                            <div class="workflow-step">
+                                <div class="step-marker">1</div>
+                                <div class="step-body">
+                                    <h4>Set intent</h4>
+                                    <p>Pick goal, tone, and channels. We configure safe zones and target runtimes automatically.</p>
+                                </div>
                             </div>
-                        </div>
-                        <div class="flow-step">
-                            <div class="step-index">3</div>
-                            <div>
-                                <h4>Schedule everywhere</h4>
-                                <p>Queue across Shorts, Reels, and TikTok with per-platform hashtags and posting windows.</p>
+                            <div class="workflow-step">
+                                <div class="step-marker">2</div>
+                                <div class="step-body">
+                                    <h4>Generate clips</h4>
+                                    <p>AI slices the source, writes captions, and applies your brand kit styling.</p>
+                                </div>
                             </div>
-                        </div>
-                        <div class="flow-step">
-                            <div class="step-index">4</div>
-                            <div>
-                                <h4>Optimize</h4>
-                                <p>See hook-level performance and let the system generate the next batch automatically.</p>
+                            <div class="workflow-step">
+                                <div class="step-marker">3</div>
+                                <div class="step-body">
+                                    <h4>Schedule everywhere</h4>
+                                    <p>Queue across Shorts, Reels, and TikTok with platform-specific hashtags.</p>
+                                </div>
+                            </div>
+                            <div class="workflow-step">
+                                <div class="step-marker">4</div>
+                                <div class="step-body">
+                                    <h4>Optimize</h4>
+                                    <p>See hook-level performance and let the system generate the next batch.</p>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </section>
 
-                <section class="demo-playground tab-panel" data-tab-panel="playground">
-                    <div class="playground-panel">
-                        <div class="panel-head">
-                            <div>
-                                <span class="section-tag">Live Preview</span>
-                                <h3>Interact with the stack</h3>
-                                <p class="section-subtitle">Change the knobs to see how your plan responds</p>
+                <!-- Playground Tab -->
+                <section class="tab-panel" data-tab-panel="playground">
+                    <div class="playground-layout">
+                        <div class="playground-controls">
+                            <div class="section-header-inline">
+                                <div>
+                                    <h3>Live Preview</h3>
+                                    <p class="section-desc">Adjust settings to see plan limits</p>
+                                </div>
+                                <span class="plan-chip" id="playground-plan-label">Pro</span>
                             </div>
-                            <span class="plan-chip" id="playground-plan-label">Pro</span>
+                            <div class="controls-grid">
+                                <div class="control-item">
+                                    <span class="control-label">Video throughput</span>
+                                    <span class="control-value" id="control-videos">3/day</span>
+                                    <span class="control-hint">Included in plan</span>
+                                </div>
+                                <div class="control-item">
+                                    <span class="control-label">Social posts</span>
+                                    <span class="control-value" id="control-posts">3/day</span>
+                                    <span class="control-hint">Auto-generated captions</span>
+                                </div>
+                                <div class="control-item">
+                                    <span class="control-label">Analytics tier</span>
+                                    <span class="control-value" id="control-analytics">Priority</span>
+                                    <span class="control-hint">Advanced breakouts</span>
+                                </div>
+                                <div class="control-item">
+                                    <span class="control-label">Success manager</span>
+                                    <span class="control-value" id="control-manager">Included</span>
+                                    <span class="control-hint">White-glove onboarding</span>
+                                </div>
+                            </div>
+                            <div class="playground-action">
+                                <button class="btn btn-primary" id="cta-calibrate">Calibrate with my content</button>
+                            </div>
                         </div>
-
-                        <div class="control-grid">
-                            <div class="control-card">
-                                <div class="card-label">Video throughput</div>
-                                <div class="control-value" id="control-videos">3/day</div>
-                                <p class="control-hint">Included in your plan</p>
+                        <div class="playground-preview">
+                            <div class="preview-header">
+                                <span class="preview-label">Preview</span>
+                                <span class="preview-plan" id="visual-plan-pill">Pro Plan</span>
                             </div>
-                            <div class="control-card">
-                                <div class="card-label">Social posts</div>
-                                <div class="control-value" id="control-posts">3/day</div>
-                                <p class="control-hint">Auto-generated captions and threads</p>
-                            </div>
-                            <div class="control-card">
-                                <div class="card-label">Analytics</div>
-                                <div class="control-value" id="control-analytics">Standard</div>
-                                <p class="control-hint">Upgrade toggles advanced breakouts</p>
-                            </div>
-                            <div class="control-card">
-                                <div class="card-label">Success manager</div>
-                                <div class="control-value" id="control-manager">Included</div>
-                                <p class="control-hint">White-glove onboarding</p>
-                            </div>
-                        </div>
-
-                        <div class="playground-cta">
-                            <button class="nav-cta" id="cta-calibrate">Calibrate with my content</button>
-                            <p class="demo-hint">We will preload the template with your selections.</p>
-                        </div>
-                    </div>
-
-                    <div class="playground-visual">
-                        <div class="visual-header">
-                            <span class="pill">Preview</span>
-                            <span class="pill pill-ghost" id="visual-plan-pill">Pro Plan</span>
-                        </div>
-                        <div class="visual-body">
-                            <div class="mock-screen">
-                                <div class="screen-top">
+                            <div class="preview-screen">
+                                <div class="preview-status">
                                     <span class="status-dot"></span>
-                                    <span class="status-text">Queue ready</span>
-                                    <span class="status-pill">Multi-platform</span>
+                                    <span>Queue ready</span>
+                                    <span class="preview-badge">Multi-platform</span>
                                 </div>
-                                <div class="screen-main">
-                                    <div class="mock-clip">
-                                        <div class="clip-thumb"></div>
-                                        <div class="clip-meta">
-                                            <div class="clip-title">3 hooks auto-generated</div>
-                                            <div class="clip-subtitle">Captions, brand colors, safe zones applied</div>
-                                        </div>
+                                <div class="preview-clip">
+                                    <div class="clip-thumbnail"></div>
+                                    <div class="clip-info">
+                                        <span class="clip-title">3 hooks auto-generated</span>
+                                        <span class="clip-subtitle">Captions, brand colors, safe zones</span>
                                         <div class="clip-tags">
-                                            <span class="pill">AI captions</span>
-                                            <span class="pill">Auto B-roll</span>
-                                            <span class="pill">Safe areas</span>
+                                            <span class="tag">AI captions</span>
+                                            <span class="tag">Auto B-roll</span>
+                                            <span class="tag">Safe areas</span>
                                         </div>
                                     </div>
-                                    <div class="mock-calendar">
-                                        <div class="calendar-row">
-                                            <span class="cal-label">Today</span>
-                                            <div class="cal-pills">
-                                                <span class="pill">YT Shorts</span>
-                                                <span class="pill">IG Reels</span>
-                                                <span class="pill">TikTok</span>
-                                            </div>
+                                </div>
+                                <div class="preview-calendar">
+                                    <div class="calendar-day">
+                                        <span class="day-label">Today</span>
+                                        <div class="day-items">
+                                            <span class="platform-tag">YT Shorts</span>
+                                            <span class="platform-tag">IG Reels</span>
+                                            <span class="platform-tag">TikTok</span>
                                         </div>
-                                        <div class="calendar-row">
-                                            <span class="cal-label">Tomorrow</span>
-                                            <div class="cal-pills">
-                                                <span class="pill pill-ghost">Drafts queued</span>
-                                                <span class="pill pill-ghost">Auto retries on</span>
-                                            </div>
+                                    </div>
+                                    <div class="calendar-day">
+                                        <span class="day-label">Tomorrow</span>
+                                        <div class="day-items">
+                                            <span class="platform-tag muted">Drafts queued</span>
+                                            <span class="platform-tag muted">Auto retries</span>
                                         </div>
                                     </div>
                                 </div>
@@ -423,461 +455,16 @@
                     </div>
                 </section>
 
-                <section class="demo-support tab-panel" data-tab-panel="support" id="support">
+                <!-- Support Tab -->
+                <section class="tab-panel" data-tab-panel="support" id="support">
                     <div class="support-card">
-                        <div>
-                            <span class="section-tag">Get Help</span>
-                            <h3>Need to tweak the plan?</h3>
-                            <p class="section-subtitle">Chat with us to adjust limits, add seats, or plug in your brand kit.</p>
+                        <div class="support-content">
+                            <h3>Need help?</h3>
+                            <p>Chat with us to adjust limits, add seats, or configure your brand kit.</p>
                         </div>
                         <div class="support-actions">
-                            <a class="nav-cta" href="index.html#contact">Talk to us</a>
-                            <a class="ghost-link" href="mailto:hello@viralflow.ai">hello@viralflow.ai</a>
-                        </div>
-                    </div>
-                </section>
-            </main>
-        </div>
-    </div>
-
-    <script src="demo.js"></script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ViralFlow Demo</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-</head>
-                </div>
-            </div>
-
-            <nav class="sidebar-nav">
-                <button class="sidebar-link" data-tab="overview">Overview</button>
-                <button class="sidebar-link" data-tab="workflow">Workflow</button>
-                <button class="sidebar-link" data-tab="playground">Playground</button>
-                <button class="sidebar-link" data-tab="support">Support</button>
-            </nav>
-
-            <div class="sidebar-foot">
-                <div class="sidebar-status">
-                    <span class="status-dot"></span>
-                    <div>
-                        <div class="status-label">Sandbox mode</div>
-                        <div class="status-sub">No card required</div>
-                    </div>
-                </div>
-                <a class="ghost-link" href="index.html#pricing">Change plan</a>
-            </div>
-        </aside>
-
-        <div class="dashboard-main">
-            <div class="demo-topbar">
-                <div>
-                    <span class="crumb">Demo Dashboard</span>
-                    <h2>Automation control center</h2>
-                    <p class="section-subtitle">Track queue health, tweak throughput, and preview posts</p>
-                </div>
-            </div>
-
-            <div class="sandbox-banner">
-                <div class="banner-left">
-                    <span class="status-dot"></span>
-                    <div>
-                        <div class="banner-title">Sandbox mode</div>
-                        <div class="banner-sub">Demo data, safe to explore. Publishing disabled.</div>
-                    </div>
-                </div>
-                <div class="banner-right">
-                    <span class="pill pill-ghost">Region: US-WEST</span>
-                    <span class="pill">Version 3.8.1</span>
-                </div>
-            </div>
-
-            <div class="tab-bar" role="tablist" aria-label="Demo tabs">
-                <button class="tab active" role="tab" aria-selected="true" data-tab="overview">Overview</button>
-                <button class="tab" role="tab" aria-selected="false" data-tab="workflow">Workflow</button>
-                <button class="tab" role="tab" aria-selected="false" data-tab="playground">Playground</button>
-                <button class="tab" role="tab" aria-selected="false" data-tab="support">Support</button>
-            </div>
-
-            <section class="dashboard-overview tab-panel active" aria-label="Overview stats" data-tab-panel="overview">
-                <div class="overview-card">
-                    <div class="overview-label">Queue health</div>
-                    <div class="overview-value">99.9%</div>
-                    <div class="overview-sub">No failed posts</div>
-                </div>
-                <div class="overview-card">
-                    <div class="overview-label">Scheduled next 7d</div>
-                    <div class="overview-value">42</div>
-                    <div class="overview-sub">Across Shorts, Reels, TikTok</div>
-                </div>
-                <div class="overview-card">
-                    <div class="overview-label">AI assists</div>
-                    <div class="overview-value">18</div>
-                    <div class="overview-sub">Hooks and captions this week</div>
-                </div>
-                <div class="overview-card">
-                    <div class="overview-label">Automation uptime</div>
-                    <div class="overview-value">99%</div>
-                    <div class="overview-sub">Monitored with retries</div>
-                </div>
-            </section>
-
-            <main>
-                <section class="tab-panel active" data-tab-panel="overview" id="tour">
-                    <div class="hero-copy">
-                        <div class="badge">Live Sandbox</div>
-                        <h1>See ViralFlow in action</h1>
-                        <p>We preloaded your plan so you can walk through the exact automations your team would use day one.</p>
-                        <div class="context-row">
-                            <span class="pill pill-ghost">Guided • 6 steps</span>
-                            <span class="pill">No publishing risk</span>
-                            <span class="pill pill-ghost">Tweak limits live</span>
-                        </div>
-                        <div class="hero-cta-group">
-                            <button id="demo-start-btn">Start with this plan</button>
-                            <a class="secondary-btn" id="switch-plan-link" href="index.html#pricing">Pick a different plan</a>
-                        </div>
-                        <div class="meta-row">
-                            <div class="meta-pill">Clip-to-post automation</div>
-                            <div class="meta-pill">AI hooks + captions</div>
-                            <div class="meta-pill">Cross-channel scheduling</div>
-                        </div>
-                    </div>
-
-                    <div class="demo-summary-card">
-                        <div class="summary-header">
-                            <div class="plan-chip" id="plan-name">Pro Plan</div>
-                            <span class="plan-tag" id="plan-billing">Monthly • $499/mo</span>
-                        </div>
-                        <p class="summary-description" id="plan-description">Your growth stack for daily short-form dominance.</p>
-                        <div class="pill-row" id="plan-meta">
-                            <span class="pill">3 videos/day</span>
-                            <span class="pill">3 social posts/day</span>
-                            <span class="pill">Priority support</span>
-                        </div>
-                        <ul class="plan-perks" id="plan-perks">
-                            <li>Auto-cut, caption, schedule, and post everywhere</li>
-                            <li>Hook-level analytics and actionable next steps</li>
-                            <li>Shared calendar with failsafes and retries</li>
-                        </ul>
-                        <div class="summary-footer">
-                            <button class="nav-cta" id="demo-primary-cta">Launch interactive demo</button>
-                            <span class="demo-hint">No card needed — this is a live walkthrough.</span>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="demo-guidance tab-panel active" data-tab-panel="overview">
-                    <div class="guidance-card">
-                        <div>
-                            <span class="section-tag">Guided path</span>
-                            <h3>What to try in this sandbox</h3>
-                            <p class="section-subtitle">Follow the steps to see where your plan caps and what upgrading unlocks.</p>
-                        </div>
-                        <div class="guidance-steps" id="guidance-steps">
-                            <label class="step-check">
-                                <input type="checkbox" data-step="intent">
-                                <span>Set an intent & channels</span>
-                                <small>We show the posting windows we picked for you.</small>
-                            </label>
-                            <label class="step-check">
-                                <input type="checkbox" data-step="clips">
-                                <span>Generate clips</span>
-                                <small>Watch hooks, captions, and safe zones appear.</small>
-                            </label>
-                            <label class="step-check">
-                                <input type="checkbox" data-step="schedule">
-                                <span>Schedule everywhere</span>
-                                <small>See retries, drafts, and channel caps.</small>
-                            </label>
-                            <label class="step-check">
-                                <input type="checkbox" data-step="insights">
-                                <span>Review insights</span>
-                                <small>Compare hooks and auto-generate the next batch.</small>
-                            </label>
-                        </div>
-                        <div class="guidance-actions">
-                            <button class="nav-cta" id="guidance-complete">Mark steps done</button>
-                            <p class="demo-hint" id="guidance-hint">We’ll highlight limits if you exceed your plan.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="insights-grid tab-panel active" data-tab-panel="overview">
-                    <div class="insight-card">
-                        <div class="insight-head">
-                            <span class="pill">Workflow health</span>
-                            <span class="insight-value success">Stable</span>
-                        </div>
-                        <ul class="insight-list">
-                            <li><strong>0</strong> failed publishes this week</li>
-                            <li><strong>12</strong> auto-retries succeeded</li>
-                            <li><strong>4</strong> clips awaiting approval</li>
-                        </ul>
-                    </div>
-                    <div class="insight-card">
-                        <div class="insight-head">
-                            <span class="pill pill-ghost">AI coverage</span>
-                            <span class="insight-value">90%</span>
-                        </div>
-                        <ul class="insight-list">
-                            <li><strong>Hooks:</strong> 3/3 variants generated</li>
-                            <li><strong>Captions:</strong> Brand kit applied</li>
-                            <li><strong>Safety:</strong> All platforms cleared</li>
-                        </ul>
-                    </div>
-                    <div class="insight-card wide">
-                        <div class="insight-head">
-                            <span class="pill">Recent activity</span>
-                            <span class="insight-value subtle">Last 24h</span>
-                        </div>
-                        <ul class="activity-list">
-                            <li><span class="dot success"></span> Posted to Shorts • Queue #142</li>
-                            <li><span class="dot info"></span> IG Reels scheduled for 4pm</li>
-                            <li><span class="dot warning"></span> TikTok draft pending approval</li>
-                            <li><span class="dot success"></span> Hooks regenerated for "Holiday Launch"</li>
-                        </ul>
-                    </div>
-                </section>
-
-                <section class="demo-showcase">
-                    <div class="section-header">
-                        <span class="section-tag">Demo</span>
-                        <h2>What your day looks like</h2>
-                        <p class="section-subtitle">Guided steps with your plan limits baked in</p>
-                    </div>
-                    <div class="demo-grid">
-                        <div class="demo-card">
-                            <div class="card-icon">⚡</div>
-                            <h3>Clip generator</h3>
-                            <p>Drop a long video; we auto-cut highlights, add captions, and prep safe areas for every platform.</p>
-                            <div class="pill-row">
-                                <span class="pill">AI hooks</span>
-                                <span class="pill">Auto B-roll</span>
-                                <span class="pill">Dynamic captions</span>
-                            </div>
-                        </div>
-                        <div class="demo-card">
-                            <div class="card-icon">📆</div>
-                            <h3>Cross-channel calendar</h3>
-                            <p>Preview the next two weeks of posts with platform-specific notes, retries, and failsafes ready.</p>
-                            <div class="pill-row">
-                                <span class="pill">YT Shorts</span>
-                                <span class="pill">IG Reels</span>
-                                <span class="pill">TikTok</span>
-                            </div>
-                        </div>
-                        <div class="demo-card">
-                            <div class="card-icon">📊</div>
-                            <h3>Performance layer</h3>
-                            <p>See which hooks win, compare captions, and auto-generate the next 10 variants to post.</p>
-                            <div class="pill-row">
-                                <span class="pill">Lift vs baseline</span>
-                                <span class="pill">Hook scores</span>
-                                <span class="pill">Share-ready</span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="demo-plans tab-panel active" data-tab-panel="overview">
-                    <div class="section-header">
-                        <span class="section-tag">Compare</span>
-                        <h2>See how plans change the sandbox</h2>
-                        <p class="section-subtitle">Toggle the cards to understand limits before switching.</p>
-                    </div>
-                    <div class="plan-compare-grid">
-                        <article class="plan-compare-card" data-plan-card="basic">
-                            <header>
-                                <div class="plan-chip">Basic</div>
-                                <span class="pill pill-ghost">Starter</span>
-                            </header>
-                            <p>1 video/day, core analytics, manual retries.</p>
-                            <ul>
-                                <li>Cross-posting to Shorts, Reels, TikTok</li>
-                                <li>Captions + safe areas included</li>
-                                <li>Standard insights and prompts</li>
-                            </ul>
-                            <button class="ghost-link compare-cta" data-plan="basic">Preview Basic in sandbox</button>
-                        </article>
-                        <article class="plan-compare-card" data-plan-card="pro">
-                            <header>
-                                <div class="plan-chip">Pro</div>
-                                <span class="pill">Most popular</span>
-                            </header>
-                            <p>3 videos/day, 3 posts/day, priority analytics.</p>
-                            <ul>
-                                <li>Platform-specific hashtags & retries</li>
-                                <li>Hook-level scoring and recommendations</li>
-                                <li>Success manager included</li>
-                            </ul>
-                            <button class="nav-cta compare-cta" data-plan="pro">Keep Pro walkthrough</button>
-                        </article>
-                        <article class="plan-compare-card" data-plan-card="custom">
-                            <header>
-                                <div class="plan-chip">Custom</div>
-                                <span class="pill pill-ghost">Adaptive</span>
-                            </header>
-                            <p>Up to 5 videos/day, 10 posts/day, advanced analytics.</p>
-                            <ul>
-                                <li>Choose channel mix and approval flows</li>
-                                <li>Advanced breakdowns and experiments</li>
-                                <li>Dedicated launch pod</li>
-                            </ul>
-                            <button class="secondary-btn compare-cta" data-plan="custom">Preview Custom in sandbox</button>
-                        </article>
-                    </div>
-                </section>
-
-                <section class="demo-flow tab-panel" data-tab-panel="workflow" id="playground">
-                    <div class="flow-head">
-                        <div>
-                            <span class="section-tag">Workflow</span>
-                            <h2>Try the automation path</h2>
-                            <p class="section-subtitle">From input to live posts with one click</p>
-                        </div>
-                        <div class="flow-actions">
-                            <button class="secondary-btn" id="reset-demo">Reset walkthrough</button>
-                            <button class="nav-cta" id="jump-to-trial">Start free trial</button>
-                        </div>
-                    </div>
-                    <div class="flow-timeline">
-                        <div class="flow-step">
-                            <div class="step-index">1</div>
-                            <div>
-                                <h4>Set intent</h4>
-                                <p>Pick goal, tone, and channels. We set up the safe zones and target runtimes automatically.</p>
-                            </div>
-                        </div>
-                        <div class="flow-step">
-                            <div class="step-index">2</div>
-                            <div>
-                                <h4>Generate clips</h4>
-                                <p>AI slices the source, writes captions, and styles them with your brand kit.</p>
-                            </div>
-                        </div>
-                        <div class="flow-step">
-                            <div class="step-index">3</div>
-                            <div>
-                                <h4>Schedule everywhere</h4>
-                                <p>Queue across Shorts, Reels, and TikTok with per-platform hashtags and posting windows.</p>
-                            </div>
-                        </div>
-                        <div class="flow-step">
-                            <div class="step-index">4</div>
-                            <div>
-                                <h4>Optimize</h4>
-                                <p>See hook-level performance and let the system generate the next batch automatically.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="demo-playground tab-panel" data-tab-panel="playground">
-                    <div class="playground-panel">
-                        <div class="panel-head">
-                            <div>
-                                <span class="section-tag">Live Preview</span>
-                                <h3>Interact with the stack</h3>
-                                <p class="section-subtitle">Change the knobs to see how your plan responds</p>
-                            </div>
-                            <span class="plan-chip" id="playground-plan-label">Pro</span>
-                        </div>
-
-                        <div class="control-grid">
-                            <div class="control-card">
-                                <div class="card-label">Video throughput</div>
-                                <div class="control-value" id="control-videos">3/day</div>
-                                <p class="control-hint">Included in your plan</p>
-                            </div>
-                            <div class="control-card">
-                                <div class="card-label">Social posts</div>
-                                <div class="control-value" id="control-posts">3/day</div>
-                                <p class="control-hint">Auto-generated captions and threads</p>
-                            </div>
-                            <div class="control-card">
-                                <div class="card-label">Analytics</div>
-                                <div class="control-value" id="control-analytics">Standard</div>
-                                <p class="control-hint">Upgrade toggles advanced breakouts</p>
-                            </div>
-                            <div class="control-card">
-                                <div class="card-label">Success manager</div>
-                                <div class="control-value" id="control-manager">Included</div>
-                                <p class="control-hint">White-glove onboarding</p>
-                            </div>
-                        </div>
-
-                        <div class="playground-cta">
-                            <button class="nav-cta" id="cta-calibrate">Calibrate with my content</button>
-                            <p class="demo-hint">We will preload the template with your selections.</p>
-                        </div>
-                    </div>
-
-                    <div class="playground-visual">
-                        <div class="visual-header">
-                            <span class="pill">Preview</span>
-                            <span class="pill pill-ghost" id="visual-plan-pill">Pro Plan</span>
-                        </div>
-                        <div class="visual-body">
-                            <div class="mock-screen">
-                                <div class="screen-top">
-                                    <span class="status-dot"></span>
-                                    <span class="status-text">Queue ready</span>
-                                    <span class="status-pill">Multi-platform</span>
-                                </div>
-                                <div class="screen-main">
-                                    <div class="mock-clip">
-                                        <div class="clip-thumb"></div>
-                                        <div class="clip-meta">
-                                            <div class="clip-title">3 hooks auto-generated</div>
-                                            <div class="clip-subtitle">Captions, brand colors, safe zones applied</div>
-                                        </div>
-                                        <div class="clip-tags">
-                                            <span class="pill">AI captions</span>
-                                            <span class="pill">Auto B-roll</span>
-                                            <span class="pill">Safe areas</span>
-                                        </div>
-                                    </div>
-                                    <div class="mock-calendar">
-                                        <div class="calendar-row">
-                                            <span class="cal-label">Today</span>
-                                            <div class="cal-pills">
-                                                <span class="pill">YT Shorts</span>
-                                                <span class="pill">IG Reels</span>
-                                                <span class="pill">TikTok</span>
-                                            </div>
-                                        </div>
-                                        <div class="calendar-row">
-                                            <span class="cal-label">Tomorrow</span>
-                                            <div class="cal-pills">
-                                                <span class="pill pill-ghost">Drafts queued</span>
-                                                <span class="pill pill-ghost">Auto retries on</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="demo-support tab-panel" data-tab-panel="support" id="support">
-                    <div class="support-card">
-                        <div>
-                            <span class="section-tag">Get Help</span>
-                            <h3>Need to tweak the plan?</h3>
-                            <p class="section-subtitle">Chat with us to adjust limits, add seats, or plug in your brand kit.</p>
-                        </div>
-                        <div class="support-actions">
-                            <a class="nav-cta" href="index.html#contact">Talk to us</a>
-                            <a class="ghost-link" href="mailto:hello@viralflow.ai">hello@viralflow.ai</a>
+                            <a class="btn btn-primary" href="index.html#contact">Talk to us</a>
+                            <a class="btn btn-ghost" href="mailto:hello@viralflow.ai">hello@viralflow.ai</a>
                         </div>
                     </div>
                 </section>
