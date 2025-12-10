@@ -130,6 +130,11 @@
                         <div class="badge">Live Sandbox</div>
                         <h1>See ViralFlow in action</h1>
                         <p>We preloaded your plan so you can walk through the exact automations your team would use day one.</p>
+                        <div class="context-row">
+                            <span class="pill pill-ghost">Guided • 6 steps</span>
+                            <span class="pill">No publishing risk</span>
+                            <span class="pill pill-ghost">Tweak limits live</span>
+                        </div>
                         <div class="hero-cta-group">
                             <button id="demo-start-btn">Start with this plan</button>
                             <a class="secondary-btn" id="switch-plan-link" href="index.html#pricing">Pick a different plan</a>
@@ -160,6 +165,42 @@
                         <div class="summary-footer">
                             <button class="nav-cta" id="demo-primary-cta">Launch interactive demo</button>
                             <span class="demo-hint">No card needed — this is a live walkthrough.</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="demo-guidance tab-panel active" data-tab-panel="overview">
+                    <div class="guidance-card">
+                        <div>
+                            <span class="section-tag">Guided path</span>
+                            <h3>What to try in this sandbox</h3>
+                            <p class="section-subtitle">Follow the steps to see where your plan caps and what upgrading unlocks.</p>
+                        </div>
+                        <div class="guidance-steps" id="guidance-steps">
+                            <label class="step-check">
+                                <input type="checkbox" data-step="intent">
+                                <span>Set an intent & channels</span>
+                                <small>We show the posting windows we picked for you.</small>
+                            </label>
+                            <label class="step-check">
+                                <input type="checkbox" data-step="clips">
+                                <span>Generate clips</span>
+                                <small>Watch hooks, captions, and safe zones appear.</small>
+                            </label>
+                            <label class="step-check">
+                                <input type="checkbox" data-step="schedule">
+                                <span>Schedule everywhere</span>
+                                <small>See retries, drafts, and channel caps.</small>
+                            </label>
+                            <label class="step-check">
+                                <input type="checkbox" data-step="insights">
+                                <span>Review insights</span>
+                                <small>Compare hooks and auto-generate the next batch.</small>
+                            </label>
+                        </div>
+                        <div class="guidance-actions">
+                            <button class="nav-cta" id="guidance-complete">Mark steps done</button>
+                            <p class="demo-hint" id="guidance-hint">We’ll highlight limits if you exceed your plan.</p>
                         </div>
                     </div>
                 </section>
@@ -238,6 +279,55 @@
                                 <span class="pill">Share-ready</span>
                             </div>
                         </div>
+                    </div>
+                </section>
+
+                <section class="demo-plans tab-panel active" data-tab-panel="overview">
+                    <div class="section-header">
+                        <span class="section-tag">Compare</span>
+                        <h2>See how plans change the sandbox</h2>
+                        <p class="section-subtitle">Toggle the cards to understand limits before switching.</p>
+                    </div>
+                    <div class="plan-compare-grid">
+                        <article class="plan-compare-card" data-plan-card="basic">
+                            <header>
+                                <div class="plan-chip">Basic</div>
+                                <span class="pill pill-ghost">Starter</span>
+                            </header>
+                            <p>1 video/day, core analytics, manual retries.</p>
+                            <ul>
+                                <li>Cross-posting to Shorts, Reels, TikTok</li>
+                                <li>Captions + safe areas included</li>
+                                <li>Standard insights and prompts</li>
+                            </ul>
+                            <button class="ghost-link compare-cta" data-plan="basic">Preview Basic in sandbox</button>
+                        </article>
+                        <article class="plan-compare-card" data-plan-card="pro">
+                            <header>
+                                <div class="plan-chip">Pro</div>
+                                <span class="pill">Most popular</span>
+                            </header>
+                            <p>3 videos/day, 3 posts/day, priority analytics.</p>
+                            <ul>
+                                <li>Platform-specific hashtags & retries</li>
+                                <li>Hook-level scoring and recommendations</li>
+                                <li>Success manager included</li>
+                            </ul>
+                            <button class="nav-cta compare-cta" data-plan="pro">Keep Pro walkthrough</button>
+                        </article>
+                        <article class="plan-compare-card" data-plan-card="custom">
+                            <header>
+                                <div class="plan-chip">Custom</div>
+                                <span class="pill pill-ghost">Adaptive</span>
+                            </header>
+                            <p>Up to 5 videos/day, 10 posts/day, advanced analytics.</p>
+                            <ul>
+                                <li>Choose channel mix and approval flows</li>
+                                <li>Advanced breakdowns and experiments</li>
+                                <li>Dedicated launch pod</li>
+                            </ul>
+                            <button class="secondary-btn compare-cta" data-plan="custom">Preview Custom in sandbox</button>
+                        </article>
                     </div>
                 </section>
 

@@ -132,6 +132,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const topTrialBtn = document.getElementById('top-trial-btn');
     const tabButtons = document.querySelectorAll('.tab, .sidebar-link[data-tab]');
     const tabPanels = document.querySelectorAll('.tab-panel');
+    const guidanceComplete = document.getElementById('guidance-complete');
+    const guidanceHint = document.getElementById('guidance-hint');
+    const guidanceSteps = document.querySelectorAll('.step-check input');
+    const planCards = document.querySelectorAll('[data-plan-card]');
+    const compareCtas = document.querySelectorAll('.compare-cta');
 
     const goToPricing = () => {
         window.location.href = 'index.html#pricing';
@@ -142,6 +147,35 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.addEventListener('click', goToPricing);
         }
     });
+
+    if (planCards.length) {
+        planCards.forEach(card => {
+            const isActive = card.getAttribute('data-plan-card') === planKey;
+            card.setAttribute('data-active', isActive ? 'true' : 'false');
+        });
+    }
+
+    if (compareCtas.length) {
+        compareCtas.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const newPlan = e.currentTarget.getAttribute('data-plan');
+                window.location.href = `demo.html?plan=${newPlan}`;
+            });
+        });
+    }
+
+    if (guidanceComplete && guidanceSteps.length) {
+        guidanceComplete.addEventListener('click', () => {
+            const total = guidanceSteps.length;
+            const done = Array.from(guidanceSteps).filter(step => step.checked).length;
+            const remaining = total - done;
+            if (guidanceHint) {
+                guidanceHint.textContent = remaining === 0
+                    ? 'Nice - walkthrough done. Jump into the playground to tweak limits.'
+                    : `You have ${remaining} step${remaining === 1 ? '' : 's'} left. We will flag caps if you hit them.`;
+            }
+        });
+    }
 
     const setActiveTab = (tabName) => {
         tabButtons.forEach(btn => {
