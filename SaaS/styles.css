@@ -2605,66 +2605,6 @@ input[type="range"]::-webkit-slider-thumb {
     line-height: 1.7;
 }
 
-/* Customer Journey Table */
-.journey-section {
-    padding: 6rem 2rem;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.journey-table {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1.25rem;
-    margin-top: 2.5rem;
-}
-
-.journey-column {
-    background: var(--color-bg-tertiary);
-    border: 1px solid var(--color-border-subtle);
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    box-shadow: var(--shadow-md);
-}
-
-.journey-column-header {
-    padding: 1rem 1.25rem;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    color: #000;
-}
-
-.journey-column .journey-cell {
-    padding: 1rem 1.25rem;
-    border-top: 1px solid var(--color-border-subtle);
-    background: rgba(255, 255, 255, 0.02);
-}
-
-.journey-column .journey-cell p {
-    color: var(--color-text-secondary);
-    line-height: 1.6;
-}
-
-.cell-label {
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: var(--color-text-primary);
-    margin-bottom: 0.35rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-}
-
-.journey-column.awareness .journey-column-header { background: linear-gradient(135deg, #a3e635, #bef264); }
-.journey-column.consideration .journey-column-header { background: linear-gradient(135deg, #38bdf8, #7dd3fc); }
-.journey-column.decision .journey-column-header { background: linear-gradient(135deg, #fb7185, #fda4af); }
-.journey-column.service .journey-column-header { background: linear-gradient(135deg, #818cf8, #a5b4fc); }
-.journey-column.loyalty .journey-column-header { background: linear-gradient(135deg, #f472b6, #f9a8d4); }
-
-.emoji {
-    display: inline-block;
-    margin-left: 0.35rem;
-    font-size: 1.1rem;
-}
 
 /* FAQ Section */
 .faq-section {
