@@ -329,7 +329,7 @@
         </div>
         <div class="pricing-grid">
             <!-- Basic Plan -->
-            <div class="pricing-card">
+            <div class="pricing-card" data-plan="basic">
                 <div class="plan-badge">Starter</div>
                 <h3>Basic</h3>
                 <div class="plan-controls">
@@ -351,7 +351,7 @@
             </div>
 
             <!-- Pro Plan -->
-            <div class="pricing-card featured">
+            <div class="pricing-card featured" data-plan="pro">
                 <div class="plan-badge popular">🔥 Most Popular</div>
                 <h3>Pro</h3>
                 <div class="plan-controls">
@@ -374,7 +374,7 @@
             </div>
 
             <!-- Custom Plan -->
-            <div class="pricing-card">
+            <div class="pricing-card" data-plan="custom">
                 <div class="plan-badge">Enterprise</div>
                 <h3>Custom</h3>
                 <p class="price">Build Your Plan</p>
@@ -393,6 +393,30 @@
                     </div>
                 </div>
                 <button class="subscribe-btn" data-plan="custom">Get Quote</button>
+            </div>
+        </div>
+
+        <!-- Value Calculator -->
+        <div class="value-calculator">
+            <div class="calculator-card">
+                <div class="calculator-icon">💰</div>
+                <h3>Cost Per Video</h3>
+                <p class="calculator-description">See how affordable each video becomes</p>
+                <div class="calculator-result">
+                    <span class="result-value" id="cost-per-video">$13.30</span>
+                    <span class="result-label">per video</span>
+                </div>
+                <p class="calculator-note">Based on Basic plan (1 video/day)</p>
+            </div>
+            <div class="calculator-card">
+                <div class="calculator-icon">⏱️</div>
+                <h3>Time Saved</h3>
+                <p class="calculator-description">Hours saved with ViralFlow automation</p>
+                <div class="calculator-result">
+                    <span class="result-value" id="time-saved-counter">0</span>
+                    <span class="result-label">hours this month</span>
+                </div>
+                <p class="calculator-note">Based on 2hrs saved per video</p>
             </div>
         </div>
     </section>
@@ -453,6 +477,137 @@
                     </tr>
                 </tbody>
             </table>
+        </div>
+    </section>
+
+    <!-- CUSTOMER JOURNEY SECTION -->
+    <section id="journey" class="journey-section">
+        <div class="section-header">
+            <span class="section-tag">Journey</span>
+            <h2>Customer Journey Map</h2>
+            <p class="section-subtitle">From first touch to long-term loyalty</p>
+        </div>
+
+        <div class="journey-table">
+            <div class="journey-column awareness">
+                <div class="journey-column-header">Awareness</div>
+                <div class="journey-cell">
+                    <div class="cell-label">Customer Actions</div>
+                    <p>View online ad, see social media campaign, hear about from friends</p>
+                </div>
+                <div class="journey-cell">
+                    <div class="cell-label">Touchpoints</div>
+                    <p>Traditional media, social media, word of mouth</p>
+                </div>
+                <div class="journey-cell">
+                    <div class="cell-label">KPIs</div>
+                    <p>Number of people reached</p>
+                </div>
+                <div class="journey-cell">
+                    <div class="cell-label">Customer Experience</div>
+                    <p>Interested, hesitant <span class="emoji">🙂</span></p>
+                </div>
+                <div class="journey-cell">
+                    <div class="cell-label">Business Goal</div>
+                    <p>Increase awareness, internet</p>
+                </div>
+            </div>
+
+            <div class="journey-column consideration">
+                <div class="journey-column-header">Consideration</div>
+                <div class="journey-cell">
+                    <div class="cell-label">Customer Actions</div>
+                    <p>Conduct research, research competitors, compare features and pricing</p>
+                </div>
+                <div class="journey-cell">
+                    <div class="cell-label">Touchpoints</div>
+                    <p>Word of mouth, website, social media</p>
+                </div>
+                <div class="journey-cell">
+                    <div class="cell-label">KPIs</div>
+                    <p>New website visitors</p>
+                </div>
+                <div class="journey-cell">
+                    <div class="cell-label">Customer Experience</div>
+                    <p>Curious, excited <span class="emoji">🙂</span></p>
+                </div>
+                <div class="journey-cell">
+                    <div class="cell-label">Business Goal</div>
+                    <p>Increase website visitors</p>
+                </div>
+            </div>
+
+            <div class="journey-column decision">
+                <div class="journey-column-header">Decision</div>
+                <div class="journey-cell">
+                    <div class="cell-label">Customer Actions</div>
+                    <p>Make a purchase</p>
+                </div>
+                <div class="journey-cell">
+                    <div class="cell-label">Touchpoints</div>
+                    <p>Website, mobile app, phone</p>
+                </div>
+                <div class="journey-cell">
+                    <div class="cell-label">KPIs</div>
+                    <p>Conversion rate, online sales</p>
+                </div>
+                <div class="journey-cell">
+                    <div class="cell-label">Customer Experience</div>
+                    <p>Excited <span class="emoji">🙂</span></p>
+                </div>
+                <div class="journey-cell">
+                    <div class="cell-label">Business Goal</div>
+                    <p>Increase conversion rate, online sales</p>
+                </div>
+            </div>
+
+            <div class="journey-column service">
+                <div class="journey-column-header">Service</div>
+                <div class="journey-cell">
+                    <div class="cell-label">Customer Actions</div>
+                    <p>Receive product/service, contact customer service, read product/service documentation</p>
+                </div>
+                <div class="journey-cell">
+                    <div class="cell-label">Touchpoints</div>
+                    <p>Phone, chatbot, email</p>
+                </div>
+                <div class="journey-cell">
+                    <div class="cell-label">KPIs</div>
+                    <p>Product reviews, customer service success rate, waiting time</p>
+                </div>
+                <div class="journey-cell">
+                    <div class="cell-label">Customer Experience</div>
+                    <p>Frustrated <span class="emoji">😐</span></p>
+                </div>
+                <div class="journey-cell">
+                    <div class="cell-label">Business Goal</div>
+                    <p>Increase customer service satisfaction, minimize wait time</p>
+                </div>
+            </div>
+
+            <div class="journey-column loyalty">
+                <div class="journey-column-header">Loyalty</div>
+                <div class="journey-cell">
+                    <div class="cell-label">Customer Actions</div>
+                    <p>Make another purchase, share experience</p>
+                </div>
+                <div class="journey-cell">
+                    <div class="cell-label">Touchpoints</div>
+                    <p>Word of mouth, social media, review sites</p>
+                </div>
+                <div class="journey-cell">
+                    <div class="cell-label">KPIs</div>
+                    <p>Retention rate, customer satisfaction score</p>
+                </div>
+                <div class="journey-cell">
+                    <div class="cell-label">Customer Experience</div>
+                    <p>Satisfied, excited <span class="emoji">🙂</span></p>
+                </div>
+                <div class="journey-cell">
+                    <div class="cell-label">Business Goal</div>
+                    <p>Generate positive reviews, increase retention rate</p>
+                </div>
+            </div>
         </div>
     </section>
 
